@@ -357,39 +357,6 @@ bool injector::inject(DWORD64 pid, HANDLE thread_h, std::wstring dll_path, std::
 
 void __stdcall mapper_shellcode(MANUAL_MAPPING_DATA* pData);
 
-std::vector<size_t> find_all_sigs(
-    const std::vector<uint8_t>& data,
-    const uint8_t* sig,
-    size_t sig_size
-) {
-    std::vector<size_t> result;
-
-    for (size_t i = 0; i + sig_size <= data.size(); ++i) {
-        if (memcmp(&data[i], sig, sig_size) == 0)
-            result.push_back(i);
-    }
-    return result;
-}
-
-std::vector<size_t> find_all_sigs(
-    BYTE* data,
-    size_t data_size,
-    const uint8_t* sig,
-    size_t sig_size
-) {
-    std::vector<size_t> result;
-
-    if (!data || !sig || sig_size == 0 || data_size < sig_size)
-        return result;
-
-    for (size_t i = 0; i + sig_size <= data_size; ++i) {
-        if (memcmp(data + i, sig, sig_size) == 0)
-            result.push_back(i);
-    }
-
-    return result;
-}
-
 //https://github.com/TheCruZ/Simple-Manual-Map-Injector
 MANUAL_MAPPING_INFO injector::manual_map(HANDLE hProc, BYTE* pSrcData, SIZE_T FileSize) {
     DWORD fdwReason = DLL_PROCESS_ATTACH;
